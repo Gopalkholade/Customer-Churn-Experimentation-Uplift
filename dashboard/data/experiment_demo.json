@@ -1,0 +1,83 @@
+{
+  "chi_square": {
+    "alpha": 0.05,
+    "chi2": 7.106544319676561,
+    "cramers_v": 0.013329051278763767,
+    "dof": 1,
+    "min_expected": 2330.6996,
+    "p_value": 0.007680302732092345
+  },
+  "conversion_test": {
+    "absolute_lift": 0.00857012591763777,
+    "alpha": 0.05,
+    "ci_high": 0.0148696359630488,
+    "ci_low": 0.0022706158722267398,
+    "control_rate": 0.11274608276416231,
+    "n_control": 19912,
+    "n_treatment": 20088,
+    "p_value": 0.007680302732092265,
+    "pooled_se": 0.003214829674821617,
+    "relative_lift": 0.07601262684721749,
+    "treatment_rate": 0.12131620868180008,
+    "unpooled_se": 0.0032140947972007453,
+    "z_stat": 2.665810255752757
+  },
+  "cuped": {
+    "adjusted_ci_high": 3.19511718476858,
+    "adjusted_ci_low": 2.879649906789521,
+    "adjusted_effect": 3.0373835457790506,
+    "adjusted_se": 0.08047782522215337,
+    "adjusted_variance": 67.06098555304094,
+    "alpha": 0.05,
+    "confidence_gain": 2.03217504621113,
+    "n": 40000,
+    "n_control": 19912,
+    "n_treatment": 20088,
+    "raw_effect": 2.9392031696500993,
+    "raw_se": 0.16578025870121052,
+    "raw_variance": 276.9441272341015,
+    "theta": 0.8012254993786981,
+    "variance_reduction": 0.7578537366984708
+  },
+  "design": {
+    "treatment_probability": 0.5,
+    "true_average_conversion_lift": 0.01,
+    "true_average_spend_lift": 3.0
+  },
+  "multiple_testing": {
+    "adjusted_p_values": [
+      0.01536060546418453,
+      1.382079562389619e-69,
+      0.01536060546418453
+    ],
+    "method": "holm",
+    "metrics": [
+      "conversion",
+      "spend",
+      "chi_square_conversion"
+    ],
+    "p_values": [
+      0.007680302732092265,
+      4.606931874632063e-70,
+      0.007680302732092345
+    ],
+    "reject": [
+      true,
+      true,
+      true
+    ]
+  },
+  "n": 40000,
+  "spend_welch_t_test": {
+    "ci_high": 3.264136343935552,
+    "ci_low": 2.6142699953646464,
+    "control_mean": 60.03660442779677,
+    "difference": 2.9392031696500993,
+    "dof": 39976.83539159908,
+    "p_value": 4.606931874632063e-70,
+    "t_stat": 17.729512504546705,
+    "treatment_mean": 62.97580759744687
+  },
+  "synthetic": true,
+  "warning": "SYNTHETIC demonstration data generated with numpy seed 42. These are method checks, not measured business results."
+}

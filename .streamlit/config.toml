@@ -1,0 +1,14 @@
+[server]
+headless = true
+folderWatchBlacklist = ["data/raw", "artifacts"]
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#2a9d8f"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f4f7f6"
+textColor = "#1f2933"
+font = "sans serif"

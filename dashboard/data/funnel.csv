@@ -1,0 +1,4 @@
+step,step_order,sessions,step_conversion,overall_conversion
+1_view,1,4280699,1.0,1.0
+2_cart,2,788430,0.1842,0.1842
+3_purchase,3,106526,0.0249,0.0249

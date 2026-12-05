@@ -1,0 +1,1047 @@
+{
+  "categorical_features": [
+    "preferred_category",
+    "preferred_brand"
+  ],
+  "categorical_indices": [
+    50,
+    51
+  ],
+  "category_maps": {
+    "preferred_brand": {
+      "airnails": 1,
+      "almea": 2,
+      "andrea": 3,
+      "ardell": 4,
+      "art-visage": 5,
+      "artex": 6,
+      "aura": 7,
+      "balbcare": 8,
+      "barex": 9,
+      "batiste": 10,
+      "beautix": 11,
+      "beauty-free": 12,
+      "beautyblender": 13,
+      "beauugreen": 14,
+      "benovy": 15,
+      "bergamo": 16,
+      "bespecial": 17,
+      "binacil": 18,
+      "bioaqua": 19,
+      "biofollica": 20,
+      "biore": 21,
+      "blixz": 22,
+      "bluesky": 23,
+      "bodyton": 24,
+      "bpw.style": 25,
+      "browxenna": 26,
+      "candy": 27,
+      "carmex": 28,
+      "chi": 29,
+      "cnd": 30,
+      "coifin": 31,
+      "concept": 32,
+      "consly": 33,
+      "coocla": 34,
+      "cosima": 35,
+      "cosmoprofi": 36,
+      "coxir": 37,
+      "cristalinas": 38,
+      "cruset": 39,
+      "cutrin": 40,
+      "dartnails": 41,
+      "de.lux": 42,
+      "deoproce": 43,
+      "depilflax": 44,
+      "dermacol": 45,
+      "dermal": 46,
+      "dewal": 47,
+      "dizao": 48,
+      "domix": 49,
+      "dorena": 50,
+      "dr.gloderm": 51,
+      "ecocraft": 52,
+      "ecolab": 53,
+      "egomania": 54,
+      "elizavecca": 55,
+      "ellips": 56,
+      "elskin": 57,
+      "emil": 58,
+      "enas": 59,
+      "enigma": 60,
+      "enjoy": 61,
+      "entity": 62,
+      "eos": 63,
+      "essie": 64,
+      "estel": 65,
+      "estelare": 66,
+      "estrade": 67,
+      "eunyul": 68,
+      "f.o.x": 69,
+      "fancy": 70,
+      "farmavita": 71,
+      "farmona": 72,
+      "farmstay": 73,
+      "fedua": 74,
+      "finish": 75,
+      "foamie": 76,
+      "freedecor": 77,
+      "freshbubble": 78,
+      "frozen": 79,
+      "gehwol": 80,
+      "glysolid": 81,
+      "godefroy": 82,
+      "grace": 83,
+      "grattol": 84,
+      "greymy": 85,
+      "happyfons": 86,
+      "haruyama": 87,
+      "i-laq": 88,
+      "igrobeauty": 89,
+      "ingarden": 90,
+      "inm": 91,
+      "inoface": 92,
+      "insight": 93,
+      "irisk": 94,
+      "italwax": 95,
+      "jaguar": 96,
+      "jas": 97,
+      "jessnail": 98,
+      "joico": 99,
+      "kaaral": 100,
+      "kamill": 101,
+      "kapous": 102,
+      "kares": 103,
+      "kaypro": 104,
+      "keen": 105,
+      "kerasys": 106,
+      "keune": 107,
+      "kezy": 108,
+      "kims": 109,
+      "kinetics": 110,
+      "kiss": 111,
+      "kocostar": 112,
+      "koelcia": 113,
+      "koelf": 114,
+      "konad": 115,
+      "koreatida": 116,
+      "kosmekka": 117,
+      "labay": 118,
+      "laboratorium": 119,
+      "lador": 120,
+      "ladykin": 121,
+      "lakme": 122,
+      "lamixx": 123,
+      "latinoil": 124,
+      "lebelage": 125,
+      "levissime": 126,
+      "levrana": 127,
+      "lianail": 128,
+      "likato": 129,
+      "limoni": 130,
+      "litaline": 131,
+      "lovely": 132,
+      "lowence": 133,
+      "lsanic": 134,
+      "lunaris": 135,
+      "mane": 136,
+      "marathon": 137,
+      "markell": 138,
+      "marutaka-foot": 139,
+      "masura": 140,
+      "matreshka": 141,
+      "matrix": 142,
+      "mavala": 143,
+      "max": 144,
+      "mayamy": 145,
+      "meisterwerk": 146,
+      "metzger": 147,
+      "mielle": 148,
+      "milv": 149,
+      "miskin": 150,
+      "missha": 151,
+      "moyou": 152,
+      "nagaraku": 153,
+      "naomi": 154,
+      "naturmed": 155,
+      "nefertiti": 156,
+      "neoleor": 157,
+      "nirvel": 158,
+      "nitrile": 159,
+      "nitrimax": 160,
+      "oniq": 161,
+      "opi": 162,
+      "orly": 163,
+      "osmo": 164,
+      "ovale": 165,
+      "parachute": 166,
+      "petitfee": 167,
+      "philips": 168,
+      "plazan": 169,
+      "pnb": 170,
+      "polarus": 171,
+      "pole": 172,
+      "profepil": 173,
+      "profhenna": 174,
+      "protokeratin": 175,
+      "provoc": 176,
+      "radius": 177,
+      "rasyan": 178,
+      "refectocil": 179,
+      "riche": 180,
+      "rosi": 181,
+      "roubloff": 182,
+      "runail": 183,
+      "s.care": 184,
+      "sanoto": 185,
+      "sawa": 186,
+      "severina": 187,
+      "shary": 188,
+      "shik": 189,
+      "siberina": 190,
+      "skinity": 191,
+      "skinlite": 192,
+      "skipofit": 193,
+      "smart": 194,
+      "soleo": 195,
+      "solomeya": 196,
+      "sophin": 197,
+      "staleks": 198,
+      "strong": 199,
+      "sun": 200,
+      "sunuv": 201,
+      "supertan": 202,
+      "swarovski": 203,
+      "tannymaxx": 204,
+      "tazol": 205,
+      "tertio": 206,
+      "thuya": 207,
+      "tosowoong": 208,
+      "treaclemoon": 209,
+      "trind": 210,
+      "unknown": 0,
+      "uno": 211,
+      "uskusi": 212,
+      "veraclara": 213,
+      "vilenta": 214,
+      "vosev": 215,
+      "weaver": 216,
+      "yoko": 217,
+      "ypsed": 218,
+      "yu-r": 219,
+      "zeitun": 220,
+      "zinger": 221
+    },
+    "preferred_category": {
+      "accessories.bag": 1,
+      "accessories.cosmetic_bag": 2,
+      "apparel.glove": 3,
+      "appliances.environment.air_conditioner": 4,
+      "appliances.environment.vacuum": 5,
+      "appliances.personal.hair_cutter": 6,
+      "furniture.bathroom.bath": 7,
+      "furniture.living_room.cabinet": 8,
+      "furniture.living_room.chair": 9,
+      "stationery.cartrige": 10,
+      "unknown": 0
+    }
+  },
+  "dataset": "REES46 cosmetics events (5 months, Oct 2019\u2013Feb 2020)",
+  "decision_threshold": 0.13124689893650648,
+  "example_customers": [
+    {
+      "actual_churn": 1,
+      "case": "highest_risk",
+      "churn_probability": 0.9822066485021655,
+      "drivers": [
+        {
+          "direction": "increases_churn",
+          "feature": "max_purchase_value_60",
+          "shap_value": 0.30055449181047855,
+          "value": 45.24
+        },
+        {
+          "direction": "increases_churn",
+          "feature": "unique_products_60",
+          "shap_value": 0.28427250678958926,
+          "value": 1
+        },
+        {
+          "direction": "increases_churn",
+          "feature": "n_events_60",
+          "shap_value": 0.2623294277069782,
+          "value": 1
+        },
+        {
+          "direction": "increases_churn",
+          "feature": "preferred_brand",
+          "shap_value": 0.25554200189121945,
+          "value": "browxenna"
+        },
+        {
+          "direction": "increases_churn",
+          "feature": "avg_events_per_session_30",
+          "shap_value": 0.1877199077406198,
+          "value": 1.0
+        },
+        {
+          "direction": "increases_churn",
+          "feature": "days_since_first_event",
+          "shap_value": 0.17888601401929835,
+          "value": 21.468831018518518
+        },
+        {
+          "direction": "increases_churn",
+          "feature": "n_active_days_60",
+          "shap_value": 0.1664529107820608,
+          "value": 1
+        },
+        {
+          "direction": "increases_churn",
+          "feature": "avg_price_30",
+          "shap_value": 0.1517115953073665,
+          "value": 45.24
+        }
+      ],
+      "snapshot_date": "2020-01-15",
+      "user_id": 591816177,
+      "waterfall_png": "/app/artifacts/shap/shap_waterfall_highest_risk.png"
+    },
+    {
+      "actual_churn": 0,
+      "case": "lowest_risk",
+      "churn_probability": 0.01708767406891417,
+      "drivers": [
+        {
+          "direction": "decreases_churn",
+          "feature": "n_purchase_days_60",
+          "shap_value": -0.9257918765184195,
+          "value": 19
+        },
+        {
+          "direction": "decreases_churn",
+          "feature": "days_since_first_purchase",
+          "shap_value": -0.5703385049996283,
+          "value": 104.6523263888889
+        },
+        {
+          "direction": "decreases_churn",
+          "feature": "days_since_last_event",
+          "shap_value": -0.5011280280266444,
+          "value": 0.25346064814814817
+        },
+        {
+          "direction": "decreases_churn",
+          "feature": "n_active_days_60",
+          "shap_value": -0.2690752171513089,
+          "value": 28
+        },
+        {
+          "direction": "decreases_churn",
+          "feature": "n_purchase_days_30",
+          "shap_value": -0.24984452883233269,
+          "value": 9
+        },
+        {
+          "direction": "decreases_churn",
+          "feature": "days_since_first_event",
+          "shap_value": -0.23351437032433972,
+          "value": 104.74275462962963
+        },
+        {
+          "direction": "decreases_churn",
+          "feature": "avg_daily_events_7",
+          "shap_value": -0.21061274974408292,
+          "value": 19.857142857142858
+        },
+        {
+          "direction": "decreases_churn",
+          "feature": "n_views_7",
+          "shap_value": -0.15531629128507674,
+          "value": 119
+        }
+      ],
+      "snapshot_date": "2020-01-15",
+      "user_id": 531900924,
+      "waterfall_png": "/app/artifacts/shap/shap_waterfall_lowest_risk.png"
+    },
+    {
+      "actual_churn": 1,
+      "case": "actual_churn_high_risk",
+      "churn_probability": 0.9822066485021655,
+      "drivers": [
+        {
+          "direction": "increases_churn",
+          "feature": "max_purchase_value_60",
+          "shap_value": 0.30055449181047855,
+          "value": 45.24
+        },
+        {
+          "direction": "increases_churn",
+          "feature": "unique_products_60",
+          "shap_value": 0.28427250678958926,
+          "value": 1
+        },
+        {
+          "direction": "increases_churn",
+          "feature": "n_events_60",
+          "shap_value": 0.2623294277069782,
+          "value": 1
+        },
+        {
+          "direction": "increases_churn",
+          "feature": "preferred_brand",
+          "shap_value": 0.25554200189121945,
+          "value": "browxenna"
+        },
+        {
+          "direction": "increases_churn",
+          "feature": "avg_events_per_session_30",
+          "shap_value": 0.1877199077406198,
+          "value": 1.0
+        },
+        {
+          "direction": "increases_churn",
+          "feature": "days_since_first_event",
+          "shap_value": 0.17888601401929835,
+          "value": 21.468831018518518
+        },
+        {
+          "direction": "increases_churn",
+          "feature": "n_active_days_60",
+          "shap_value": 0.1664529107820608,
+          "value": 1
+        },
+        {
+          "direction": "increases_churn",
+          "feature": "avg_price_30",
+          "shap_value": 0.1517115953073665,
+          "value": 45.24
+        }
+      ],
+      "snapshot_date": "2020-01-15",
+      "user_id": 591816177,
+      "waterfall_png": "/app/artifacts/shap/shap_waterfall_actual_churn_high_risk.png"
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "n_active_days_60",
+      "importance": 6.25601710087714,
+      "importance_share": 0.06256017100877137
+    },
+    {
+      "feature": "days_since_last_event",
+      "importance": 6.2375218397197845,
+      "importance_share": 0.06237521839719782
+    },
+    {
+      "feature": "max_purchase_value_60",
+      "importance": 6.09501972640639,
+      "importance_share": 0.06095019726406387
+    },
+    {
+      "feature": "days_since_first_event",
+      "importance": 4.941615555143425,
+      "importance_share": 0.04941615555143423
+    },
+    {
+      "feature": "n_purchase_days_60",
+      "importance": 4.825934071062393,
+      "importance_share": 0.048259340710623905
+    },
+    {
+      "feature": "max_session_duration_min_60",
+      "importance": 4.2174854535106725,
+      "importance_share": 0.04217485453510671
+    },
+    {
+      "feature": "unique_products_60",
+      "importance": 4.069461190591438,
+      "importance_share": 0.04069461190591436
+    },
+    {
+      "feature": "days_since_first_purchase",
+      "importance": 3.5131541586435997,
+      "importance_share": 0.035131541586435985
+    },
+    {
+      "feature": "n_views_60",
+      "importance": 3.291496789606677,
+      "importance_share": 0.03291496789606675
+    },
+    {
+      "feature": "n_carts_60",
+      "importance": 3.270190432993623,
+      "importance_share": 0.032701904329936214
+    },
+    {
+      "feature": "max_events_per_session_60",
+      "importance": 2.8516658584434706,
+      "importance_share": 0.028516658584434695
+    },
+    {
+      "feature": "days_since_last_purchase",
+      "importance": 2.7540945046316287,
+      "importance_share": 0.027540945046316274
+    },
+    {
+      "feature": "max_price_30",
+      "importance": 2.7350777843629777,
+      "importance_share": 0.027350777843629766
+    },
+    {
+      "feature": "n_sessions_60",
+      "importance": 2.7025475623377067,
+      "importance_share": 0.027025475623377055
+    },
+    {
+      "feature": "n_events_60",
+      "importance": 2.62858482383591,
+      "importance_share": 0.02628584823835909
+    },
+    {
+      "feature": "monetary_60",
+      "importance": 2.6108769197765347,
+      "importance_share": 0.026108769197765336
+    },
+    {
+      "feature": "unique_brands_60",
+      "importance": 2.4855319434395313,
+      "importance_share": 0.0248553194343953
+    },
+    {
+      "feature": "avg_purchase_value_30",
+      "importance": 2.4772587958545067,
+      "importance_share": 0.024772587958545058
+    },
+    {
+      "feature": "cart_view_ratio_30",
+      "importance": 2.3165816706474796,
+      "importance_share": 0.023165816706474787
+    },
+    {
+      "feature": "n_purchases_60",
+      "importance": 2.0999650215642296,
+      "importance_share": 0.020999650215642287
+    },
+    {
+      "feature": "preferred_brand",
+      "importance": 1.8252279671367722,
+      "importance_share": 0.018252279671367715
+    },
+    {
+      "feature": "unique_categories_30",
+      "importance": 1.7030516410366754,
+      "importance_share": 0.017030516410366747
+    },
+    {
+      "feature": "purchase_cart_ratio_30",
+      "importance": 1.5265533513963305,
+      "importance_share": 0.015265533513963299
+    },
+    {
+      "feature": "avg_session_duration_min_30",
+      "importance": 1.4430565357921161,
+      "importance_share": 0.014430565357921156
+    },
+    {
+      "feature": "n_active_days_30",
+      "importance": 1.3788117824274064,
+      "importance_share": 0.013788117824274058
+    },
+    {
+      "feature": "weekend_event_share_30",
+      "importance": 1.2906251876814556,
+      "importance_share": 0.01290625187681455
+    },
+    {
+      "feature": "monetary_per_active_day_30",
+      "importance": 1.2841807752957082,
+      "importance_share": 0.012841807752957077
+    },
+    {
+      "feature": "n_events_14",
+      "importance": 1.257834355071696,
+      "importance_share": 0.012578343550716953
+    },
+    {
+      "feature": "n_removes_30",
+      "importance": 1.2432616781794688,
+      "importance_share": 0.012432616781794682
+    },
+    {
+      "feature": "unique_products_30",
+      "importance": 1.1453468545761851,
+      "importance_share": 0.011453468545761847
+    },
+    {
+      "feature": "avg_daily_events_30",
+      "importance": 1.1000158356981893,
+      "importance_share": 0.011000158356981888
+    },
+    {
+      "feature": "events_trend_7_30",
+      "importance": 1.0950487361399703,
+      "importance_share": 0.010950487361399698
+    },
+    {
+      "feature": "avg_events_per_session_30",
+      "importance": 1.0631822568673641,
+      "importance_share": 0.010631822568673637
+    },
+    {
+      "feature": "avg_price_30",
+      "importance": 0.9925676879368737,
+      "importance_share": 0.009925676879368732
+    },
+    {
+      "feature": "avg_daily_events_7",
+      "importance": 0.9771490498171005,
+      "importance_share": 0.009771490498171
+    },
+    {
+      "feature": "purchase_share_30",
+      "importance": 0.9270793599310019,
+      "importance_share": 0.009270793599310014
+    },
+    {
+      "feature": "n_events_30",
+      "importance": 0.8800188063623481,
+      "importance_share": 0.008800188063623477
+    },
+    {
+      "feature": "n_carts_7",
+      "importance": 0.8090224834572631,
+      "importance_share": 0.008090224834572628
+    },
+    {
+      "feature": "purchases_trend_7_30",
+      "importance": 0.8002145705211613,
+      "importance_share": 0.00800214570521161
+    },
+    {
+      "feature": "n_carts_30",
+      "importance": 0.6863258609905635,
+      "importance_share": 0.006863258609905632
+    },
+    {
+      "feature": "n_active_days_7",
+      "importance": 0.602777734020547,
+      "importance_share": 0.006027777340205468
+    },
+    {
+      "feature": "monetary_30",
+      "importance": 0.5714694479266843,
+      "importance_share": 0.005714694479266841
+    },
+    {
+      "feature": "n_views_7",
+      "importance": 0.4749607893278594,
+      "importance_share": 0.004749607893278592
+    },
+    {
+      "feature": "monetary_7",
+      "importance": 0.4400489610506452,
+      "importance_share": 0.0044004896105064506
+    },
+    {
+      "feature": "preferred_category",
+      "importance": 0.4252131477640077,
+      "importance_share": 0.004252131477640075
+    },
+    {
+      "feature": "n_views_30",
+      "importance": 0.35362324971999276,
+      "importance_share": 0.003536232497199926
+    },
+    {
+      "feature": "n_events_7",
+      "importance": 0.31966259225890964,
+      "importance_share": 0.003196625922589095
+    },
+    {
+      "feature": "n_sessions_7",
+      "importance": 0.25577990264674455,
+      "importance_share": 0.0025577990264674445
+    },
+    {
+      "feature": "n_purchases_30",
+      "importance": 0.22603781226362682,
+      "importance_share": 0.0022603781226362674
+    },
+    {
+      "feature": "n_purchases_7",
+      "importance": 0.1904451276303273,
+      "importance_share": 0.0019044512763032723
+    },
+    {
+      "feature": "n_purchase_days_30",
+      "importance": 0.17766231559426066,
+      "importance_share": 0.0017766231559426058
+    },
+    {
+      "feature": "n_sessions_30",
+      "importance": 0.1536629400316732,
+      "importance_share": 0.0015366294003167312
+    }
+  ],
+  "feature_list": [
+    "n_events_7",
+    "n_events_14",
+    "n_events_30",
+    "n_events_60",
+    "n_views_7",
+    "n_views_30",
+    "n_views_60",
+    "n_carts_7",
+    "n_carts_30",
+    "n_carts_60",
+    "n_purchases_7",
+    "n_purchases_30",
+    "n_purchases_60",
+    "n_removes_30",
+    "monetary_7",
+    "monetary_30",
+    "monetary_60",
+    "avg_purchase_value_30",
+    "max_purchase_value_60",
+    "n_sessions_7",
+    "n_sessions_30",
+    "n_sessions_60",
+    "avg_events_per_session_30",
+    "max_events_per_session_60",
+    "avg_session_duration_min_30",
+    "max_session_duration_min_60",
+    "unique_products_30",
+    "unique_products_60",
+    "unique_categories_30",
+    "unique_brands_60",
+    "n_active_days_7",
+    "n_active_days_30",
+    "n_active_days_60",
+    "n_purchase_days_30",
+    "n_purchase_days_60",
+    "days_since_last_event",
+    "days_since_last_purchase",
+    "days_since_first_event",
+    "days_since_first_purchase",
+    "avg_daily_events_7",
+    "avg_daily_events_30",
+    "events_trend_7_30",
+    "purchases_trend_7_30",
+    "cart_view_ratio_30",
+    "purchase_cart_ratio_30",
+    "purchase_share_30",
+    "weekend_event_share_30",
+    "monetary_per_active_day_30",
+    "avg_price_30",
+    "max_price_30",
+    "preferred_category",
+    "preferred_brand"
+  ],
+  "feature_names": [
+    "n_events_7",
+    "n_events_14",
+    "n_events_30",
+    "n_events_60",
+    "n_views_7",
+    "n_views_30",
+    "n_views_60",
+    "n_carts_7",
+    "n_carts_30",
+    "n_carts_60",
+    "n_purchases_7",
+    "n_purchases_30",
+    "n_purchases_60",
+    "n_removes_30",
+    "monetary_7",
+    "monetary_30",
+    "monetary_60",
+    "avg_purchase_value_30",
+    "max_purchase_value_60",
+    "n_sessions_7",
+    "n_sessions_30",
+    "n_sessions_60",
+    "avg_events_per_session_30",
+    "max_events_per_session_60",
+    "avg_session_duration_min_30",
+    "max_session_duration_min_60",
+    "unique_products_30",
+    "unique_products_60",
+    "unique_categories_30",
+    "unique_brands_60",
+    "n_active_days_7",
+    "n_active_days_30",
+    "n_active_days_60",
+    "n_purchase_days_30",
+    "n_purchase_days_60",
+    "days_since_last_event",
+    "days_since_last_purchase",
+    "days_since_first_event",
+    "days_since_first_purchase",
+    "avg_daily_events_7",
+    "avg_daily_events_30",
+    "events_trend_7_30",
+    "purchases_trend_7_30",
+    "cart_view_ratio_30",
+    "purchase_cart_ratio_30",
+    "purchase_share_30",
+    "weekend_event_share_30",
+    "monetary_per_active_day_30",
+    "avg_price_30",
+    "max_price_30",
+    "preferred_category",
+    "preferred_brand"
+  ],
+  "label_definition": "churn=1 when a customer active in the prior 60 days has no purchase event during the 30-day label horizon",
+  "medians": {
+    "avg_daily_events_30": 0.5666666666666667,
+    "avg_daily_events_7": 0.0,
+    "avg_events_per_session_30": 9.0,
+    "avg_price_30": 5.3873404255319155,
+    "avg_purchase_value_30": 4.659705882352942,
+    "avg_session_duration_min_30": 10.883333333333335,
+    "cart_view_ratio_30": 0.4117647058823529,
+    "days_since_first_event": 39.735787037037035,
+    "days_since_first_purchase": 30.186863425925928,
+    "days_since_last_event": 16.45258101851852,
+    "days_since_last_purchase": 23.348292824074072,
+    "events_trend_7_30": 0.0,
+    "max_events_per_session_60": 24.0,
+    "max_price_30": 16.07,
+    "max_purchase_value_60": 10.17,
+    "max_session_duration_min_60": 34.766666666666666,
+    "monetary_30": 13.27,
+    "monetary_60": 33.45,
+    "monetary_7": 0.0,
+    "monetary_per_active_day_30": 4.18,
+    "n_active_days_30": 1.0,
+    "n_active_days_60": 2.0,
+    "n_active_days_7": 0.0,
+    "n_carts_30": 5.0,
+    "n_carts_60": 12.0,
+    "n_carts_7": 0.0,
+    "n_events_14": 0.0,
+    "n_events_30": 17.0,
+    "n_events_60": 43.0,
+    "n_events_7": 0.0,
+    "n_purchase_days_30": 1.0,
+    "n_purchase_days_60": 1.0,
+    "n_purchases_30": 2.0,
+    "n_purchases_60": 6.0,
+    "n_purchases_7": 0.0,
+    "n_removes_30": 1.0,
+    "n_sessions_30": 2.0,
+    "n_sessions_60": 4.0,
+    "n_sessions_7": 0.0,
+    "n_views_30": 4.0,
+    "n_views_60": 12.0,
+    "n_views_7": 0.0,
+    "purchase_cart_ratio_30": 0.25806451612903225,
+    "purchase_share_30": 0.07692307692307693,
+    "purchases_trend_7_30": 0.0,
+    "unique_brands_60": 5.0,
+    "unique_categories_30": 4.0,
+    "unique_products_30": 7.0,
+    "unique_products_60": 19.0,
+    "weekend_event_share_30": 0.0
+  },
+  "metrics": {
+    "catboost": {
+      "test": {
+        "base_rate": 0.8688322126600145,
+        "brier": 0.17044546468365626,
+        "ece": 0.26285353509001796,
+        "f1": 0.851197108123499,
+        "log_loss": 0.522744928418135,
+        "n": 51011,
+        "positives": 44320,
+        "pr_auc": 0.9566546489270437,
+        "precision": 0.9429754786329475,
+        "recall": 0.7756994584837545,
+        "roc_auc": 0.805067464944289,
+        "threshold": 0.5
+      },
+      "test_tuned": {
+        "base_rate": 0.8688322126600145,
+        "brier": 0.17044546468365626,
+        "ece": 0.26285353509001796,
+        "f1": 0.9343405742127814,
+        "log_loss": 0.522744928418135,
+        "n": 51011,
+        "positives": 44320,
+        "pr_auc": 0.9566546489270437,
+        "precision": 0.8874139925713938,
+        "recall": 0.9865072202166065,
+        "roc_auc": 0.805067464944289,
+        "threshold": 0.13124689893650648
+      },
+      "valid": {
+        "base_rate": 0.8735458152059337,
+        "brier": 0.16563633088615,
+        "ece": 0.2605400089304559,
+        "f1": 0.8589171402931499,
+        "log_loss": 0.5105385665203336,
+        "n": 52177,
+        "positives": 45579,
+        "pr_auc": 0.9594694772181078,
+        "precision": 0.9446257500789557,
+        "recall": 0.787467912854604,
+        "roc_auc": 0.8055720515131963,
+        "threshold": 0.5
+      },
+      "valid_tuned": {
+        "base_rate": 0.8735458152059337,
+        "brier": 0.16563633088615,
+        "ece": 0.2605400089304559,
+        "f1": 0.9366490029140007,
+        "log_loss": 0.5105385665203336,
+        "n": 52177,
+        "positives": 45579,
+        "pr_auc": 0.9594694772181078,
+        "precision": 0.8880869975615512,
+        "recall": 0.9908291098971017,
+        "roc_auc": 0.8055720515131963,
+        "threshold": 0.13124689893650648
+      }
+    },
+    "lightgbm": {
+      "test": {
+        "base_rate": 0.8688322126600145,
+        "brier": 0.16573423665486417,
+        "ece": 0.2512419429941545,
+        "f1": 0.8546544620167279,
+        "log_loss": 0.5086421535203659,
+        "n": 51011,
+        "positives": 44320,
+        "pr_auc": 0.9556699720028138,
+        "precision": 0.9427902672690653,
+        "recall": 0.7815884476534296,
+        "roc_auc": 0.8006763287826149,
+        "threshold": 0.5
+      },
+      "test_tuned": {
+        "base_rate": 0.8688322126600145,
+        "brier": 0.16573423665486417,
+        "ece": 0.2512419429941545,
+        "f1": 0.9344250013378285,
+        "log_loss": 0.5086421535203659,
+        "n": 51011,
+        "positives": 44320,
+        "pr_auc": 0.9556699720028138,
+        "precision": 0.8888119719026774,
+        "recall": 0.9849729241877256,
+        "roc_auc": 0.8006763287826149,
+        "threshold": 0.15514840958274048
+      },
+      "valid": {
+        "base_rate": 0.8735458152059337,
+        "brier": 0.1602279152901199,
+        "ece": 0.24842704698082135,
+        "f1": 0.8635860575263891,
+        "log_loss": 0.49585200077795627,
+        "n": 52177,
+        "positives": 45579,
+        "pr_auc": 0.9593735724578392,
+        "precision": 0.9436180172682825,
+        "recall": 0.7960683648171307,
+        "roc_auc": 0.8038509941411214,
+        "threshold": 0.5
+      },
+      "valid_tuned": {
+        "base_rate": 0.8735458152059337,
+        "brier": 0.1602279152901199,
+        "ece": 0.24842704698082135,
+        "f1": 0.9363793139271541,
+        "log_loss": 0.49585200077795627,
+        "n": 52177,
+        "positives": 45579,
+        "pr_auc": 0.9593735724578392,
+        "precision": 0.889263797628209,
+        "recall": 0.9887667566203734,
+        "roc_auc": 0.8038509941411214,
+        "threshold": 0.15514840958274048
+      }
+    }
+  },
+  "mlflow_run_id": "7f68686745ac4b5b8d8a0e5d4a118603",
+  "model_name": "catboost",
+  "model_version": "20261205T122329Z",
+  "numeric_features": [
+    "n_events_7",
+    "n_events_14",
+    "n_events_30",
+    "n_events_60",
+    "n_views_7",
+    "n_views_30",
+    "n_views_60",
+    "n_carts_7",
+    "n_carts_30",
+    "n_carts_60",
+    "n_purchases_7",
+    "n_purchases_30",
+    "n_purchases_60",
+    "n_removes_30",
+    "monetary_7",
+    "monetary_30",
+    "monetary_60",
+    "avg_purchase_value_30",
+    "max_purchase_value_60",
+    "n_sessions_7",
+    "n_sessions_30",
+    "n_sessions_60",
+    "avg_events_per_session_30",
+    "max_events_per_session_60",
+    "avg_session_duration_min_30",
+    "max_session_duration_min_60",
+    "unique_products_30",
+    "unique_products_60",
+    "unique_categories_30",
+    "unique_brands_60",
+    "n_active_days_7",
+    "n_active_days_30",
+    "n_active_days_60",
+    "n_purchase_days_30",
+    "n_purchase_days_60",
+    "days_since_last_event",
+    "days_since_last_purchase",
+    "days_since_first_event",
+    "days_since_first_purchase",
+    "avg_daily_events_7",
+    "avg_daily_events_30",
+    "events_trend_7_30",
+    "purchases_trend_7_30",
+    "cart_view_ratio_30",
+    "purchase_cart_ratio_30",
+    "purchase_share_30",
+    "weekend_event_share_30",
+    "monetary_per_active_day_30",
+    "avg_price_30",
+    "max_price_30"
+  ],
+  "params": {
+    "catboost": {
+      "auto_class_weights": "Balanced",
+      "depth": 6,
+      "iterations": 410,
+      "l2_leaf_reg": 6.0,
+      "learning_rate": 0.05,
+      "seed": 42
+    },
+    "lightgbm": {
+      "class_weight": "balanced",
+      "learning_rate": 0.05,
+      "n_estimators": 86,
+      "num_leaves": 63,
+      "seed": 42
+    }
+  },
+  "shap_artifacts": {
+    "bar": "/app/artifacts/shap/shap_global_bar.png",
+    "beeswarm": "/app/artifacts/shap/shap_global_beeswarm.png",
+    "importance_csv": "/app/artifacts/shap/shap_global_importance.csv"
+  },
+  "target": "label_churn",
+  "trained_at_utc": "2026-12-05T12:23:29.914292+00:00"
+}

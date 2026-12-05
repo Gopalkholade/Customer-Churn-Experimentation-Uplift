@@ -1,0 +1,232 @@
+{
+  "best_model": "catboost",
+  "churn_rate": {
+    "test": 0.8688322126600145,
+    "train": 0.8895275075929414,
+    "valid": 0.8735458152059337
+  },
+  "examples": [
+    {
+      "actual_churn": 1,
+      "case": "highest_risk",
+      "churn_probability": 0.9822066485021655,
+      "drivers": [
+        {
+          "direction": "increases_churn",
+          "feature": "max_purchase_value_60",
+          "shap_value": 0.30055449181047855,
+          "value": 45.24
+        },
+        {
+          "direction": "increases_churn",
+          "feature": "unique_products_60",
+          "shap_value": 0.28427250678958926,
+          "value": 1
+        },
+        {
+          "direction": "increases_churn",
+          "feature": "n_events_60",
+          "shap_value": 0.2623294277069782,
+          "value": 1
+        },
+        {
+          "direction": "increases_churn",
+          "feature": "preferred_brand",
+          "shap_value": 0.25554200189121945,
+          "value": "browxenna"
+        },
+        {
+          "direction": "increases_churn",
+          "feature": "avg_events_per_session_30",
+          "shap_value": 0.1877199077406198,
+          "value": 1.0
+        },
+        {
+          "direction": "increases_churn",
+          "feature": "days_since_first_event",
+          "shap_value": 0.17888601401929835,
+          "value": 21.468831018518518
+        },
+        {
+          "direction": "increases_churn",
+          "feature": "n_active_days_60",
+          "shap_value": 0.1664529107820608,
+          "value": 1
+        },
+        {
+          "direction": "increases_churn",
+          "feature": "avg_price_30",
+          "shap_value": 0.1517115953073665,
+          "value": 45.24
+        }
+      ],
+      "snapshot_date": "2020-01-15",
+      "user_id": 591816177,
+      "waterfall_png": "/app/artifacts/shap/shap_waterfall_highest_risk.png"
+    },
+    {
+      "actual_churn": 0,
+      "case": "lowest_risk",
+      "churn_probability": 0.01708767406891417,
+      "drivers": [
+        {
+          "direction": "decreases_churn",
+          "feature": "n_purchase_days_60",
+          "shap_value": -0.9257918765184195,
+          "value": 19
+        },
+        {
+          "direction": "decreases_churn",
+          "feature": "days_since_first_purchase",
+          "shap_value": -0.5703385049996283,
+          "value": 104.6523263888889
+        },
+        {
+          "direction": "decreases_churn",
+          "feature": "days_since_last_event",
+          "shap_value": -0.5011280280266444,
+          "value": 0.25346064814814817
+        },
+        {
+          "direction": "decreases_churn",
+          "feature": "n_active_days_60",
+          "shap_value": -0.2690752171513089,
+          "value": 28
+        },
+        {
+          "direction": "decreases_churn",
+          "feature": "n_purchase_days_30",
+          "shap_value": -0.24984452883233269,
+          "value": 9
+        },
+        {
+          "direction": "decreases_churn",
+          "feature": "days_since_first_event",
+          "shap_value": -0.23351437032433972,
+          "value": 104.74275462962963
+        },
+        {
+          "direction": "decreases_churn",
+          "feature": "avg_daily_events_7",
+          "shap_value": -0.21061274974408292,
+          "value": 19.857142857142858
+        },
+        {
+          "direction": "decreases_churn",
+          "feature": "n_views_7",
+          "shap_value": -0.15531629128507674,
+          "value": 119
+        }
+      ],
+      "snapshot_date": "2020-01-15",
+      "user_id": 531900924,
+      "waterfall_png": "/app/artifacts/shap/shap_waterfall_lowest_risk.png"
+    },
+    {
+      "actual_churn": 1,
+      "case": "actual_churn_high_risk",
+      "churn_probability": 0.9822066485021655,
+      "drivers": [
+        {
+          "direction": "increases_churn",
+          "feature": "max_purchase_value_60",
+          "shap_value": 0.30055449181047855,
+          "value": 45.24
+        },
+        {
+          "direction": "increases_churn",
+          "feature": "unique_products_60",
+          "shap_value": 0.28427250678958926,
+          "value": 1
+        },
+        {
+          "direction": "increases_churn",
+          "feature": "n_events_60",
+          "shap_value": 0.2623294277069782,
+          "value": 1
+        },
+        {
+          "direction": "increases_churn",
+          "feature": "preferred_brand",
+          "shap_value": 0.25554200189121945,
+          "value": "browxenna"
+        },
+        {
+          "direction": "increases_churn",
+          "feature": "avg_events_per_session_30",
+          "shap_value": 0.1877199077406198,
+          "value": 1.0
+        },
+        {
+          "direction": "increases_churn",
+          "feature": "days_since_first_event",
+          "shap_value": 0.17888601401929835,
+          "value": 21.468831018518518
+        },
+        {
+          "direction": "increases_churn",
+          "feature": "n_active_days_60",
+          "shap_value": 0.1664529107820608,
+          "value": 1
+        },
+        {
+          "direction": "increases_churn",
+          "feature": "avg_price_30",
+          "shap_value": 0.1517115953073665,
+          "value": 45.24
+        }
+      ],
+      "snapshot_date": "2020-01-15",
+      "user_id": 591816177,
+      "waterfall_png": "/app/artifacts/shap/shap_waterfall_actual_churn_high_risk.png"
+    }
+  ],
+  "mlflow_run_ids": {
+    "catboost": "7f68686745ac4b5b8d8a0e5d4a118603",
+    "lightgbm": "7b033c8bc92f499089f28cfd1491dd86"
+  },
+  "rows": {
+    "test": 51011,
+    "train": 104044,
+    "valid": 52177
+  },
+  "shap": {
+    "bar": "/app/artifacts/shap/shap_global_bar.png",
+    "beeswarm": "/app/artifacts/shap/shap_global_beeswarm.png",
+    "importance_csv": "/app/artifacts/shap/shap_global_importance.csv"
+  },
+  "test_metrics": {
+    "catboost": {
+      "base_rate": 0.8688322126600145,
+      "brier": 0.17044546468365626,
+      "ece": 0.26285353509001796,
+      "f1": 0.9343405742127814,
+      "log_loss": 0.522744928418135,
+      "n": 51011,
+      "positives": 44320,
+      "pr_auc": 0.9566546489270437,
+      "precision": 0.8874139925713938,
+      "recall": 0.9865072202166065,
+      "roc_auc": 0.805067464944289,
+      "threshold": 0.13124689893650648
+    },
+    "lightgbm": {
+      "base_rate": 0.8688322126600145,
+      "brier": 0.16573423665486417,
+      "ece": 0.2512419429941545,
+      "f1": 0.9344250013378285,
+      "log_loss": 0.5086421535203659,
+      "n": 51011,
+      "positives": 44320,
+      "pr_auc": 0.9556699720028138,
+      "precision": 0.8888119719026774,
+      "recall": 0.9849729241877256,
+      "roc_auc": 0.8006763287826149,
+      "threshold": 0.15514840958274048
+    }
+  },
+  "thresholds": {
+    "catboost": 0.13124689893650648,
+    "lightgbm": 0.15514840958274048
+  }
+}

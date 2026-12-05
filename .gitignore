@@ -1,0 +1,40 @@
+# --- data / generated artifacts (never commit raw or derived data) ---
+data/raw/
+data/processed/
+artifacts/
+mlruns/
+spark-warehouse/
+metastore_db/
+derby.log
+catboost_info/
+*.crc
+*.log
+
+# --- secrets ---
+.env
+.env.*
+!.env.example
+
+# --- python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# --- notebooks / OS ---
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# --- models that are large ---
+*.cbm
+*.pkl
+*.joblib

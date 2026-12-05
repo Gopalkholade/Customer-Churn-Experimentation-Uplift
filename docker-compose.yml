@@ -1,0 +1,41 @@
+services:
+  dev:
+    build: .
+    image: churn-uplift:latest
+    working_dir: /app
+    user: root
+    volumes:
+      - .:/app
+    environment:
+      CHURN_DATA_DIR: /app/data
+      CHURN_ARTIFACT_DIR: /app/artifacts
+      CHURN_MLFLOW_TRACKING_URI: sqlite:////app/artifacts/mlflow.db
+      SPARK_LOCAL_IP: 127.0.0.1
+    command: ["bash"]
+
+  api:
+    build: .
+    image: churn-uplift:latest
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+    environment:
+      CHURN_ARTIFACT_DIR: /app/artifacts
+      CHURN_MODEL_PATH: /app/artifacts/models/catboost_churn.cbm
+      CHURN_METADATA_PATH: /app/artifacts/models/feature_metadata.json
+    command:
+      ["uvicorn", "churn.serving.api:app", "--host", "0.0.0.0", "--port", "8000"]
+
+  dashboard:
+    build: .
+    image: churn-uplift:latest
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+      - ./dashboard:/app/dashboard:ro
+    environment:
+      CHURN_ARTIFACT_DIR: /app/artifacts
+    command:
+      ["streamlit", "run", "dashboard/streamlit_app.py", "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true"]
