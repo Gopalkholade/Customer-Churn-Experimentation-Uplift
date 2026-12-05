@@ -33,7 +33,7 @@ events; October 2019 alone has 4,102,283 rows.
 | 2020-02 | `2020-Feb.csv.gz` | 90,699,786 | `C87FB67BBA9A4FE9937267D1D9FEA83696C1106954A47EFC684C866ACEC10B67` |
 
 Exact row/user counts for the ingested table are written to
-`data/processed/events/_manifest.json` and summarised in `Updates.txt` after a run.
+`data/processed/events/_manifest.json` after a run.
 
 ## Schema
 

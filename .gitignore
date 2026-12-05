@@ -10,6 +10,11 @@ catboost_info/
 *.crc
 *.log
 
+# --- private / interview material (kept out of the public repo) ---
+Guide/
+Updates.txt
+interview/
+
 # --- secrets ---
 .env
 .env.*

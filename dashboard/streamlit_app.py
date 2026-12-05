@@ -88,7 +88,7 @@ st.sidebar.markdown("**Honesty notes**")
 st.sidebar.markdown(
     "- Experiment and uplift sections are **synthetic** method validations, not real campaigns.\n"
     "- Cohort and funnel numbers are computed from the real dataset.\n"
-    "- Metrics come from the committed pipeline run; see `Updates.txt`."
+    "- Metrics come from the committed pipeline run (see `artifacts/` after training)."
 )
 
 tab_overview, tab_model, tab_drivers, tab_retention, tab_experiments = st.tabs(
