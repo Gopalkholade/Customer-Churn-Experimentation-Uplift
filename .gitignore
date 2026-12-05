@@ -1,14 +1,19 @@
 # --- data / generated artifacts (never commit raw or derived data) ---
-data/raw/
-data/processed/
+# Keep only the dataset documentation; ignore any data/ content added later.
+data/*
+!data/README.md
 artifacts/
 mlruns/
+mlflow.db
 spark-warehouse/
 metastore_db/
 derby.log
 catboost_info/
 *.crc
 *.log
+*.db-journal
+*.sqlite
+*.sqlite3
 
 # --- private / interview material (kept out of the public repo) ---
 Guide/
@@ -19,6 +24,9 @@ interview/
 .env
 .env.*
 !.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
 
 # --- python ---
 __pycache__/
@@ -27,17 +35,32 @@ __pycache__/
 .eggs/
 .venv/
 venv/
+build/
+dist/
+.tox/
+.nox/
+.hypothesis/
+.cache/
+pip-wheel-metadata/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 .coverage
+.coverage.*
 coverage.xml
 htmlcov/
 
-# --- notebooks / OS ---
+# --- notebooks / editors / OS ---
 .ipynb_checkpoints/
+.idea/
+.vscode/
+*.code-workspace
+*.swp
+*~
+*.bak
 .DS_Store
 Thumbs.db
+desktop.ini
 
 # --- models that are large ---
 *.cbm
