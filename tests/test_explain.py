@@ -68,3 +68,24 @@ def test_explainer_helpers(persisted):
     probabilities = predict_frame(model, pre, test)
     assert probabilities.shape == (len(test),)
     assert np.isfinite(probabilities).all()
+
+
+def test_explainer_sanitises_non_finite_values_and_matches_batch(persisted):
+    import json
+
+    model_path, metadata_path, test, _, _ = persisted
+    explainer = ChurnExplainer.load(model_path, metadata_path)
+
+    row_with_nan = test.iloc[0].drop(labels=[TARGET]).to_dict()
+    row_with_nan["avg_purchase_value_30"] = float("nan")
+    row_with_nan["avg_price_30"] = float("inf")
+    row_with_nan["preferred_brand"] = None
+
+    prob_single, drivers_single = explainer.predict_and_explain(row_with_nan, top_k=52)
+    json.dumps({"p": prob_single, "drivers": drivers_single}, allow_nan=False)
+
+    other = test.iloc[1].drop(labels=[TARGET]).to_dict()
+    batch = explainer.predict_and_explain_batch([row_with_nan, other], top_k=8)
+    assert len(batch) == 2
+    assert batch[0][0] == pytest.approx(prob_single)
+    assert [d["feature"] for d in batch[0][1]] == [d["feature"] for d in drivers_single[:8]]

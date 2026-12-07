@@ -22,6 +22,8 @@ def cuped_adjust(
     Treatment must be a 0/1 vector with both arms present.
     """
 
+    if not 0.0 < alpha < 1.0:
+        raise ValueError("alpha must be in (0, 1)")
     y = np.asarray(list(outcome), dtype=float)
     x = np.asarray(list(pre_covariate), dtype=float)
     t = np.asarray(list(treatment), dtype=int)
@@ -31,10 +33,10 @@ def cuped_adjust(
         raise ValueError("need at least four observations")
     if not np.isin(t, [0, 1]).all():
         raise ValueError("treatment must be 0/1")
-    if t.sum() == 0 or t.sum() == len(t):
-        raise ValueError("both treatment and control arms are required")
-    if np.isnan(y).any() or np.isnan(x).any():
-        raise ValueError("NaN values are not supported; impute before CUPED")
+    if t.sum() < 2 or (len(t) - t.sum()) < 2:
+        raise ValueError("both treatment and control arms need at least two observations")
+    if not (np.isfinite(y).all() and np.isfinite(x).all()):
+        raise ValueError("non-finite values (NaN/inf) are not supported; clean before CUPED")
 
     x_var = float(np.var(x, ddof=1))
     if x_var == 0:

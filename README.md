@@ -135,6 +135,24 @@ docker run --rm -p 8000:8000 \
 Swagger UI: <http://localhost:8000/docs>. Omitted features are median-imputed from the
 training metadata; unknown categories map to `unknown`.
 
+## Security posture
+
+- No credentials or `.env` files are tracked; `.env.example` is a template only.
+- Dataset downloads use HTTPS and a pinned SHA-256; a mismatch aborts before ingest.
+- The API is read-only and loads a CatBoost binary, not a pickle.
+- Containers run as a non-root user. The API and dashboard compose services drop all
+  Linux capabilities, set `no-new-privileges`, and bind to `127.0.0.1` only.
+- There is **no authentication**: treat both services as local demos, not
+  internet-facing deployments.
+- Images exclude raw/processed data, artifacts, notebooks, private notes and
+  environment files via `.dockerignore`.
+- Model inputs are schema-validated; unknown fields, non-finite numbers, negative
+  metrics, oversized identifiers, control characters and batches over 1,000 rows are
+  rejected with HTTP 422.
+- The network-facing API/dashboard stack (`fastapi`, `starlette`, `streamlit`,
+  `pillow`, `lightgbm`, `python-dotenv`) is pinned to audited versions, and responses
+  carry `X-Content-Type-Options`, `X-Frame-Options` and `Cache-Control` headers.
+
 ## Dashboard
 
 `dashboard/streamlit_app.py` is the committed executive dashboard (Streamlit, Plotly).

@@ -18,7 +18,7 @@ import pandas as pd
 from churn.config import get_settings
 from churn.explain import ChurnExplainer
 from churn.features import CATEGORICAL_FEATURES, NUMERIC_FEATURES
-from churn.io import ensure_dir, write_json
+from churn.io import configure_logging, ensure_dir, write_json
 from churn.modeling import (
     FEATURE_NAMES,
     TARGET,
@@ -357,7 +357,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--no-mlflow", action="store_true")
     parser.add_argument("--shap-sample", type=int, default=2000)
     args = parser.parse_args(argv)
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    configure_logging("train_models", level=get_settings().log_level)
     run(use_mlflow=not args.no_mlflow, shap_sample=args.shap_sample)
     return 0
 

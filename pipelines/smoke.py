@@ -21,7 +21,7 @@ for _candidate in (REPO_ROOT, REPO_ROOT / "src"):
 from analytics.ab_testing import sample_size_two_proportions, two_proportion_ztest  # noqa: E402
 from analytics.cuped import cuped_adjust  # noqa: E402
 from churn.features import build_snapshot_features, get_spark  # noqa: E402
-from churn.io import write_json  # noqa: E402
+from churn.io import configure_logging, write_json  # noqa: E402
 
 ROWS = [
     (datetime(2019, 12, 20, 9, 0), "purchase", 1, 10, "care", "a", 40.0, 1, "s1"),
@@ -32,6 +32,7 @@ ROWS = [
 
 
 def main() -> int:
+    configure_logging("smoke")
     spark = get_spark("churn-smoke", driver_memory="1g", shuffle_partitions=2)
     try:
         events = spark.createDataFrame(

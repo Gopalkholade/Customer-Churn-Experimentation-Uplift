@@ -248,6 +248,10 @@ def build_snapshot_features(
 
     # Accept both the raw ingested frame and the ``load_events`` frame by
     # deriving the helper columns this function relies on.
+    if horizon_days < 1:
+        raise ValueError("horizon_days must be >= 1")
+    if min_purchases_in_window < 1:
+        raise ValueError("min_purchases_in_window must be >= 1 to preserve point-in-time tenure")
     events = _ensure_columns(events)
 
     cutoff_ts = _ts(cutoff)

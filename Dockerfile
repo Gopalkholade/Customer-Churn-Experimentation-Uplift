@@ -7,20 +7,15 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONPATH=/app/src \
     SPARK_LOCAL_IP=127.0.0.1
 
-# Java is required by PySpark; curl is used by the ingest health checks / debugging.
+# Java is required by PySpark; LightGBM links against the GNU OpenMP runtime.
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends openjdk-17-jre-headless curl procps \
+    && apt-get install -y --no-install-recommends openjdk-17-jre-headless libgomp1 \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
 COPY requirements.txt requirements-dev.txt ./
 RUN pip install --no-cache-dir -r requirements.txt -r requirements-dev.txt
-
-# LightGBM's native library links against the GNU OpenMP runtime.
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends libgomp1 \
-    && rm -rf /var/lib/apt/lists/*
 
 COPY . .
 

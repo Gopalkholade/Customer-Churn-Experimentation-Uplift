@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import math
 from pathlib import Path
 from typing import Any
 
@@ -65,16 +66,63 @@ class ChurnExplainer:
             features[name] = "unknown"
         return features
 
-    def _prepared(self, raw_features: dict[str, Any]) -> tuple[pd.DataFrame, pd.DataFrame]:
+    def _merge_row(self, raw_features: dict[str, Any]) -> dict[str, Any]:
         merged = self.default_features()
-        merged.update({k: v for k, v in raw_features.items() if k in self.feature_names})
-        raw = pd.DataFrame([merged])
+        numeric = set(self.preprocessor.numeric_features)
+        for key, value in raw_features.items():
+            if key not in self.feature_names or value is None:
+                continue
+            if key in numeric:
+                try:
+                    number = float(value)
+                except (TypeError, ValueError):
+                    continue
+                if math.isfinite(number):
+                    merged[key] = number
+            else:
+                if isinstance(value, float) and math.isnan(value):
+                    continue
+                text = str(value).strip()
+                if text:
+                    merged[key] = text
+        return merged
+
+    def _prepared(self, raw_features: dict[str, Any]) -> tuple[pd.DataFrame, pd.DataFrame]:
+        raw = pd.DataFrame([self._merge_row(raw_features)])
         return raw, self.preprocessor.transform(raw)
+
+    def _prepared_batch(self, raw_rows: list[dict[str, Any]]) -> tuple[pd.DataFrame, pd.DataFrame]:
+        raw = pd.DataFrame([self._merge_row(row) for row in raw_rows])
+        return raw, self.preprocessor.transform(raw)
+
+    def _format_drivers(
+        self, raw_row: pd.Series, values: np.ndarray, top_k: int
+    ) -> list[dict[str, Any]]:
+        rows: list[dict[str, Any]] = []
+        for feature, raw_value, contribution in zip(
+            self.feature_names, raw_row, values, strict=True
+        ):
+            item = raw_value.item() if hasattr(raw_value, "item") else raw_value
+            if isinstance(item, float) and not math.isfinite(item):
+                item = None
+            shap_val = float(contribution)
+            if not math.isfinite(shap_val):
+                shap_val = 0.0
+            rows.append(
+                {
+                    "feature": feature,
+                    "value": item,
+                    "shap_value": shap_val,
+                    "direction": "increases_churn" if shap_val > 0 else "decreases_churn",
+                }
+            )
+        rows.sort(key=lambda row: abs(float(row["shap_value"])), reverse=True)
+        return rows[:top_k]
 
     def predict_proba(self, raw_features: dict[str, Any]) -> float:
         _, prepared = self._prepared(raw_features)
         probabilities = self.model.predict_proba(prepared)
-        return float(np.asarray(probabilities)[0, 1])
+        return float(np.clip(np.asarray(probabilities)[0, 1], 0.0, 1.0))
 
     def shap_values(self, raw_features: dict[str, Any]) -> tuple[pd.DataFrame, np.ndarray, float]:
         raw, prepared = self._prepared(raw_features)
@@ -86,20 +134,35 @@ class ChurnExplainer:
 
     def top_drivers(self, raw_features: dict[str, Any], top_k: int = 8) -> list[dict[str, Any]]:
         raw, values, _ = self.shap_values(raw_features)
-        rows = []
-        for feature, value, contribution in zip(
-            self.feature_names, raw.iloc[0], values, strict=True
-        ):
-            rows.append(
-                {
-                    "feature": feature,
-                    "value": value.item() if hasattr(value, "item") else value,
-                    "shap_value": float(contribution),
-                    "direction": "increases_churn" if contribution > 0 else "decreases_churn",
-                }
+        return self._format_drivers(raw.iloc[0], values, top_k)
+
+    def predict_and_explain(
+        self, raw_features: dict[str, Any], *, top_k: int = 8
+    ) -> tuple[float, list[dict[str, Any]]]:
+        """Compute probability and top SHAP drivers in a single feature pass."""
+
+        raw, prepared = self._prepared(raw_features)
+        probability = float(np.clip(np.asarray(self.model.predict_proba(prepared))[0, 1], 0.0, 1.0))
+        values = _positive_class_values(self.explainer.shap_values(prepared))[0]
+        return probability, self._format_drivers(raw.iloc[0], values, top_k)
+
+    def predict_and_explain_batch(
+        self, raw_rows: list[dict[str, Any]], *, top_k: int = 8
+    ) -> list[tuple[float, list[dict[str, Any]]]]:
+        """Vectorised scoring + SHAP explanation for a batch of customer dicts."""
+
+        if not raw_rows:
+            return []
+        raw, prepared = self._prepared_batch(raw_rows)
+        probabilities = np.clip(np.asarray(self.model.predict_proba(prepared))[:, 1], 0.0, 1.0)
+        shap_matrix = _positive_class_values(self.explainer.shap_values(prepared))
+        return [
+            (
+                float(probabilities[idx]),
+                self._format_drivers(raw.iloc[idx], shap_matrix[idx], top_k),
             )
-        rows.sort(key=lambda row: abs(float(row["shap_value"])), reverse=True)
-        return rows[:top_k]
+            for idx in range(len(raw_rows))
+        ]
 
     def global_importance(
         self, frame: pd.DataFrame, *, sample_size: int = 5000, seed: int = 42

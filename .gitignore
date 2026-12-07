@@ -7,17 +7,20 @@ mlruns/
 mlflow.db
 spark-warehouse/
 metastore_db/
-derby.log
 catboost_info/
 *.crc
+logs/
 *.log
 *.db-journal
 *.sqlite
 *.sqlite3
 
-# --- private / interview material (kept out of the public repo) ---
+# --- private / informative & interview material (kept out of the public repo) ---
 Guide/
+Guide/Updates.txt
+Guide/SECURITY.md
 Updates.txt
+SECURITY.md
 interview/
 
 # --- secrets ---

@@ -1,20 +1,59 @@
+# --- VCS / private & informative material (never ship in the image) ---
 .git
 .gitignore
+.dockerignore
+Guide/
+Guide/Updates.txt
+Guide/SECURITY.md
+Updates.txt
+SECURITY.md
+interview/
+logs/
+
+# --- secrets / local environment ---
+.env
+.env.*
+**/.env
+**/.env.*
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# --- Python / test caches ---
 .venv
 venv
 __pycache__
-*.pyc
+*.py[cod]
 .pytest_cache
 .mypy_cache
 .ruff_cache
 .coverage
+.coverage.*
 htmlcov
-data/raw
-data/processed
+build
+dist
+.tox
+.nox
+.hypothesis
+.cache
+*.egg-info
+
+# --- data / generated artifacts (mounted at runtime instead) ---
+data
 artifacts
 mlruns
+catboost_info
 spark-warehouse
 metastore_db
 derby.log
 *.log
-dashboard/screenshots/*.tmp.png
+*.db
+*.sqlite
+*.sqlite3
+*.cbm
+*.pkl
+*.joblib
+
+# --- not needed at runtime ---
+notebooks
+dashboard/screenshots

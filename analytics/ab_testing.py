@@ -93,6 +93,8 @@ def two_proportion_ztest(
 
     if min(control_n, treatment_n) <= 0:
         raise ValueError("sample sizes must be positive")
+    if not 0.0 < alpha < 1.0:
+        raise ValueError("alpha must be in (0, 1)")
     if not 0 <= control_conversions <= control_n:
         raise ValueError("control conversions outside [0, control_n]")
     if not 0 <= treatment_conversions <= treatment_n:
@@ -137,16 +139,40 @@ def welch_t_test(
     *,
     alpha: float = 0.05,
 ) -> dict[str, float]:
-    control = np.asarray(list(control_values), dtype=float)
-    treatment = np.asarray(list(treatment_values), dtype=float)
+    if not 0.0 < alpha < 1.0:
+        raise ValueError("alpha must be in (0, 1)")
+    raw_control = np.asarray(list(control_values), dtype=float)
+    raw_treatment = np.asarray(list(treatment_values), dtype=float)
+    if np.isinf(raw_control).any() or np.isinf(raw_treatment).any():
+        raise ValueError("infinite values are not supported")
+    control = raw_control[~np.isnan(raw_control)]
+    treatment = raw_treatment[~np.isnan(raw_treatment)]
     if len(control) < 2 or len(treatment) < 2:
-        raise ValueError("each group needs at least two observations")
-    result = stats.ttest_ind(treatment, control, equal_var=False, nan_policy="omit")
+        raise ValueError("each group needs at least two non-NaN observations")
+
     difference = float(treatment.mean() - control.mean())
-    se = math.sqrt(treatment.var(ddof=1) / len(treatment) + control.var(ddof=1) / len(control))
-    dof = (treatment.var(ddof=1) / len(treatment) + control.var(ddof=1) / len(control)) ** 2 / (
-        (treatment.var(ddof=1) / len(treatment)) ** 2 / (len(treatment) - 1)
-        + (control.var(ddof=1) / len(control)) ** 2 / (len(control) - 1)
+    var_t = float(treatment.var(ddof=1))
+    var_c = float(control.var(ddof=1))
+    se_sq = var_t / len(treatment) + var_c / len(control)
+    if se_sq == 0.0:
+        if difference != 0.0:
+            raise ValueError("cannot compute Welch t-test when both groups have zero variance")
+        return {
+            "control_mean": float(control.mean()),
+            "treatment_mean": float(treatment.mean()),
+            "difference": 0.0,
+            "t_stat": 0.0,
+            "p_value": 1.0,
+            "dof": float(len(control) + len(treatment) - 2),
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+        }
+
+    result = stats.ttest_ind(treatment, control, equal_var=False)
+    se = math.sqrt(se_sq)
+    dof = se_sq**2 / (
+        (var_t / len(treatment)) ** 2 / (len(treatment) - 1)
+        + (var_c / len(control)) ** 2 / (len(control) - 1)
     )
     critical = float(stats.t.ppf(1 - alpha / 2, dof))
     return {
@@ -226,6 +252,8 @@ def mde_for_sample(
     _validate_rate("baseline_rate", baseline_rate)
     if n_per_variant <= 0:
         raise ValueError("n_per_variant must be positive")
+    if not 0.0 < alpha < 1.0 or not 0.0 < power < 1.0:
+        raise ValueError("alpha and power must be in (0, 1)")
     analysis = NormalIndPower()
     effect_size = float(
         analysis.solve_power(
@@ -233,7 +261,7 @@ def mde_for_sample(
         )
     )
     # Convert Cohen's h back to an absolute rate change around the baseline.
-    low, high = baseline_rate, min(1.0 - 1e-9, baseline_rate + 0.5)
+    low, high = baseline_rate, 1.0 - 1e-9
     for _ in range(60):
         mid = (low + high) / 2
         if abs(float(proportion_effectsize(mid, baseline_rate))) < effect_size:

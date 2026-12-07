@@ -32,7 +32,7 @@ from analytics.ab_testing import (
 )
 from analytics.cuped import cuped_adjust
 from churn.config import get_settings
-from churn.io import ensure_dir, write_json
+from churn.io import configure_logging, ensure_dir, write_json
 
 LOGGER = logging.getLogger("analytics.report")
 
@@ -171,9 +171,7 @@ def synthetic_uplift_demo(seed: int = 42, n: int = 20_000) -> dict[str, Any]:
 
 def _events_view(connection: duckdb.DuckDBPyConnection, events_dir: Path) -> None:
     pattern = (events_dir / "**" / "*.parquet").as_posix()
-    connection.execute(
-        f"CREATE OR REPLACE VIEW events AS SELECT * FROM read_parquet('{pattern}', hive_partitioning = true)"
-    )
+    connection.read_parquet(pattern, hive_partitioning=True).create_view("events", replace=True)
 
 
 def _native(value: Any) -> Any:
@@ -418,7 +416,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--events-dir", type=Path, default=None)
     parser.add_argument("--no-dashboard-export", action="store_true")
     args = parser.parse_args(argv)
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    configure_logging("analytics_report", level=get_settings().log_level)
     run(events_dir=args.events_dir, export_dashboard=not args.no_dashboard_export)
     return 0
 

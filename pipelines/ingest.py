@@ -25,6 +25,7 @@ from churn.io import (
     EVENT_COLUMNS,
     EVENT_TYPES,
     SchemaError,
+    configure_logging,
     download_file,
     ensure_dir,
     file_manifest,
@@ -234,7 +235,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--force", action="store_true", help="re-download even if checksum matches")
     parser.add_argument("--skip-download", action="store_true", help="use existing raw files")
     args = parser.parse_args(argv)
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    configure_logging("ingest", level=get_settings().log_level)
     run(force=args.force, skip_download=args.skip_download)
     return 0
 

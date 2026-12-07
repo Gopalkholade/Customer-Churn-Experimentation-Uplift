@@ -28,7 +28,7 @@ from churn.features import (
     load_events,
     user_lifetime,
 )
-from churn.io import ensure_dir, write_json
+from churn.io import configure_logging, ensure_dir, write_json
 
 LOGGER = logging.getLogger("build_features")
 
@@ -78,6 +78,8 @@ def run(
         assert bounds is not None
         max_event_time = bounds["max_t"]
         min_event_time = bounds["min_t"]
+        if max_event_time is None or min_event_time is None:
+            raise ValueError("Events table is empty")
         LOGGER.info("Events available: %s -> %s", min_event_time, max_event_time)
 
         usable = []
@@ -182,7 +184,7 @@ def main(argv: list[str] | None = None) -> int:
     snapshots = None
     if args.snapshots:
         snapshots = [date.fromisoformat(part.strip()) for part in args.snapshots.split(",")]
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    configure_logging("build_features", level=get_settings().log_level)
     run(snapshots=snapshots, horizon_days=args.horizon_days)
     return 0
 

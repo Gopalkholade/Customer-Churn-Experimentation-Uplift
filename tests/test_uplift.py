@@ -58,3 +58,7 @@ def test_uplift_validates_inputs():
     learner = UpliftTLearner().fit(x, treatment, outcome)
     with pytest.raises(ValueError):
         uplift_at_fraction(outcome, treatment, learner.predict_uplift(x), fraction=0.0)
+    with pytest.raises(ValueError, match="empty"):
+        qini_curve([], [], [])
+    with pytest.raises(ValueError, match="equal length"):
+        uplift_at_fraction([0, 1, 0, 1], [0, 1, 0, 1], [0.5, 0.2], fraction=0.5)

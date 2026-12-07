@@ -13,7 +13,8 @@ import plotly.graph_objects as go
 import streamlit as st
 
 ROOT = Path(__file__).resolve().parents[1]
-ARTIFACTS = Path(os.environ.get("CHURN_ARTIFACT_DIR", ROOT / "artifacts"))
+_raw_artifacts = Path(os.environ.get("CHURN_ARTIFACT_DIR", ROOT / "artifacts"))
+ARTIFACTS = _raw_artifacts if _raw_artifacts.is_absolute() else (ROOT / _raw_artifacts).resolve()
 FALLBACK = Path(__file__).resolve().parent / "data"
 
 st.set_page_config(
@@ -161,7 +162,7 @@ with tab_overview:
                     }
                 ),
                 hide_index=True,
-                use_container_width=True,
+                width="stretch",
             )
         else:
             st.info("Run `python pipelines/train_models.py` to populate model metrics.")
@@ -186,7 +187,7 @@ with tab_overview:
                 line_color="grey",
                 annotation_text="tuned threshold",
             )
-            st.plotly_chart(figure, use_container_width=True)
+            st.plotly_chart(figure, width="stretch")
 
 with tab_model:
     st.subheader("Model performance and calibration")
@@ -214,14 +215,24 @@ with tab_model:
         with column:
             st.markdown(f"**{caption}**")
             if image is not None:
-                st.image(str(image), use_container_width=True)
+                st.image(str(image), width="stretch")
             else:
                 st.info("Run training to generate this plot.")
 
     st.divider()
-    if importance is not None:
-        st.subheader("Native feature importance")
-        top = importance.head(20).sort_values("importance_share")
+    importance_key = (
+        "metrics/feature_importance_catboost.csv"
+        if model_choice == "CatBoost"
+        else "metrics/feature_importance_lightgbm.csv"
+    )
+    selected_importance = load_csv(importance_key, Path(importance_key).name)
+    importance_title = f"Native feature importance ({model_choice})"
+    if selected_importance is None and model_choice == "LightGBM":
+        selected_importance = importance
+        importance_title = "Native feature importance (CatBoost)"
+    if selected_importance is not None:
+        st.subheader(importance_title)
+        top = selected_importance.head(20).sort_values("importance_share")
         figure = px.bar(
             top,
             x="importance_share",
@@ -232,19 +243,19 @@ with tab_model:
             labels={"importance_share": "Share of importance", "feature": ""},
         )
         figure.update_layout(coloraxis_showscale=False, height=560)
-        st.plotly_chart(figure, use_container_width=True)
+        st.plotly_chart(figure, width="stretch")
 
 with tab_drivers:
     st.subheader("SHAP global drivers")
     shap_image = _path("shap/shap_global_bar.png")
     if shap_image is not None:
-        st.image(str(shap_image), use_container_width=True)
+        st.image(str(shap_image), width="stretch")
     shap_csv = load_csv("shap/shap_global_importance.csv", "shap_global_importance.csv")
     if shap_csv is not None:
         st.dataframe(
             shap_csv.head(20).style.format({"mean_abs_shap": "{:.4f}", "share": "{:.2%}"}),
             hide_index=True,
-            use_container_width=True,
+            width="stretch",
         )
 
     st.divider()
@@ -275,10 +286,10 @@ with tab_drivers:
             labels={"shap_value": "SHAP contribution (log-odds)", "feature": ""},
         )
         figure.update_layout(height=420)
-        st.plotly_chart(figure, use_container_width=True)
+        st.plotly_chart(figure, width="stretch")
         waterfall = _path(f"shap/shap_waterfall_{item['case']}.png")
         if waterfall is not None:
-            st.image(str(waterfall), use_container_width=True)
+            st.image(str(waterfall), width="stretch")
     else:
         st.info("Run training to generate individual SHAP explanations.")
 
@@ -296,7 +307,7 @@ with tab_retention:
             labels={"x": "Months since first purchase", "y": "Cohort", "color": "Retention"},
         )
         figure.update_layout(height=380)
-        st.plotly_chart(figure, use_container_width=True)
+        st.plotly_chart(figure, width="stretch")
         st.caption("Retention = share of a first-purchase cohort buying again in month N.")
     else:
         st.info("Run `python -m analytics.report` with ingested events to populate cohorts.")
@@ -313,8 +324,8 @@ with tab_retention:
             )
         )
         figure.update_layout(height=360)
-        st.plotly_chart(figure, use_container_width=True)
-        st.dataframe(funnel, hide_index=True, use_container_width=True)
+        st.plotly_chart(figure, width="stretch")
+        st.dataframe(funnel, hide_index=True, width="stretch")
         st.caption("A session is counted at a step only if it reached every prior step.")
     else:
         st.info("Run analytics SQL on ingested events to populate the funnel.")
@@ -340,7 +351,7 @@ with tab_experiments:
                 }
             ),
             hide_index=True,
-            use_container_width=True,
+            width="stretch",
         )
 
     st.divider()
@@ -401,7 +412,7 @@ with tab_experiments:
             },
         )
         figure.update_layout(height=360)
-        st.plotly_chart(figure, use_container_width=True)
+        st.plotly_chart(figure, width="stretch")
 
 st.divider()
 interpretation = _path("analytics/interpretation.md", "interpretation.md")

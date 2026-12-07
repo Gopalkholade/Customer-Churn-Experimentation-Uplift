@@ -39,6 +39,11 @@ class DummyExplainer:
         ][:top_k]
 
 
+class FailingExplainer(DummyExplainer):
+    def predict_proba(self, raw_features):
+        raise ValueError("internal path /srv/secret/model.cbm")
+
+
 @pytest.fixture()
 def client() -> TestClient:
     app = create_app()
@@ -96,12 +101,129 @@ def test_unknown_fields_are_rejected(client: TestClient):
     assert response.status_code == 422
 
 
+def test_non_finite_features_are_rejected(client: TestClient):
+    # httpx refuses to serialise NaN/Infinity itself, so post the raw JSON body
+    # that a hostile client could send (Python's json parser accepts these tokens).
+    for literal in ("NaN", "Infinity", "-Infinity"):
+        response = client.post(
+            "/predict",
+            content=f'{{"n_events_7": {literal}}}',
+            headers={"content-type": "application/json"},
+        )
+        assert response.status_code == 422, literal
+
+
 def test_invalid_batch_is_rejected(client: TestClient):
     response = client.post("/predict/batch", json={"customers": []})
     assert response.status_code == 422
+
+
+def test_batch_size_is_capped(client: TestClient):
+    response = client.post("/predict/batch", json={"customers": [{"n_events_7": 1}] * 1001})
+    assert response.status_code == 422
+
+
+def test_oversized_identifiers_are_rejected(client: TestClient):
+    response = client.post("/predict", json={"user_id": "x" * 129})
+    assert response.status_code == 422
+
+
+def test_negative_numeric_features_are_rejected(client: TestClient):
+    response = client.post("/predict", json={"n_events_7": -1})
+    assert response.status_code == 422
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        {"user_id": "u1\nADMIN"},
+        {"user_id": "u1\x00"},
+        {"preferred_brand": "brand\r\nfake"},
+        {"preferred_category": "cat\x7f"},
+    ],
+)
+def test_control_chars_in_identifiers_are_rejected(client: TestClient, payload):
+    response = client.post("/predict", json=payload)
+    assert response.status_code == 422
+
+
+def test_security_headers_are_present(client: TestClient):
+    response = client.get("/health")
+    assert response.headers["x-content-type-options"] == "nosniff"
+    assert response.headers["x-frame-options"] == "DENY"
+    assert response.headers["cache-control"] == "no-store"
+
+
+def test_model_service_validates_threshold():
+    with pytest.raises(ValueError, match="decision_threshold"):
+        ModelService(DummyExplainer(), threshold=1.5)  # type: ignore[arg-type]
+
+
+def test_batch_prediction_uses_vectorised_explainer_when_available():
+    class BatchExplainer(DummyExplainer):
+        def __init__(self) -> None:
+            self.batch_called = False
+
+        def predict_and_explain_batch(self, raw_rows, *, top_k=8):
+            self.batch_called = True
+            return [
+                (self.predict_proba(row), self.top_drivers(row, top_k=top_k)) for row in raw_rows
+            ]
+
+    explainer = BatchExplainer()
+    app = create_app()
+    app.state.service = ModelService(explainer)  # type: ignore[arg-type]
+    response = TestClient(app).post(
+        "/predict/batch",
+        json={"customers": [{"user_id": "a", "n_events_7": 5}, {"user_id": "b", "n_events_7": 80}]},
+    )
+    assert response.status_code == 200
+    assert explainer.batch_called is True
+    assert len(response.json()["predictions"]) == 2
 
 
 def test_risk_bands():
     assert _risk_band(0.1) == "low"
     assert _risk_band(0.5) == "medium"
     assert _risk_band(0.9) == "high"
+
+
+def test_model_service_threshold_comes_from_metadata_or_override():
+    assert ModelService(DummyExplainer()).threshold == pytest.approx(0.4)  # type: ignore[arg-type]
+    overridden = ModelService(DummyExplainer(), threshold=0.2)  # type: ignore[arg-type]
+    assert overridden.threshold == pytest.approx(0.2)
+
+
+def test_risk_bands_align_with_model_threshold():
+    # A customer cannot be "low" risk and predicted churn at the same time.
+    assert _risk_band(0.10, 0.131) == "low"
+    assert _risk_band(0.20, 0.131) == "medium"
+    assert _risk_band(0.60, 0.131) == "high"
+    assert _risk_band(0.35, 0.4) == "low"
+    assert _risk_band(0.50, 0.4) == "medium"
+    assert _risk_band(0.90, 0.4) == "high"
+
+
+def test_model_unavailable_does_not_leak_paths(monkeypatch):
+    app = create_app()
+
+    def unavailable():
+        raise FileNotFoundError("/srv/secret/model.cbm")
+
+    monkeypatch.setattr("churn.serving.api._load_default_service", unavailable)
+    with TestClient(app) as test_client:
+        response = test_client.post("/predict", json={"n_events_7": 1})
+
+    assert response.status_code == 503
+    assert response.json() == {"detail": "Model unavailable"}
+    assert "secret" not in response.text
+
+
+def test_prediction_errors_do_not_leak_details():
+    app = create_app()
+    app.state.service = ModelService(FailingExplainer())  # type: ignore[arg-type]
+    response = TestClient(app).post("/predict", json={"n_events_7": 1})
+
+    assert response.status_code == 500
+    assert response.json() == {"detail": "Prediction failed"}
+    assert "secret" not in response.text

@@ -160,3 +160,32 @@ def test_normal_quantile_reference():
     from scipy import stats
 
     assert math.isclose(float(stats.norm.ppf(0.975)), 1.959964, rel_tol=1e-5)
+
+
+def test_welch_t_test_handles_constant_and_nan_inputs():
+    equal = welch_t_test([5.0, 5.0, 5.0], [5.0, 5.0, 5.0])
+    assert equal["difference"] == 0.0
+    assert equal["p_value"] == 1.0
+    assert math.isfinite(equal["ci_low"]) and math.isfinite(equal["ci_high"])
+
+    with pytest.raises(ValueError, match="zero variance"):
+        welch_t_test([5.0, 5.0], [6.0, 6.0])
+
+    with_nan = welch_t_test([10.0, 11.0, float("nan"), 9.0], [12.0, 13.0, 12.5])
+    assert math.isfinite(with_nan["difference"])
+    assert math.isfinite(with_nan["ci_low"]) and math.isfinite(with_nan["ci_high"])
+
+    with pytest.raises(ValueError, match="infinite"):
+        welch_t_test([1.0, float("inf")], [2.0, 3.0])
+
+
+def test_mde_for_small_sample_can_exceed_half():
+    result = mde_for_sample(0.10, 5)
+    assert result["mde_absolute"] > 0.55
+
+
+def test_cuped_rejects_single_observation_arm_and_inf():
+    with pytest.raises(ValueError, match="at least two"):
+        cuped_adjust([1, 2, 3, 4], [1, 2, 3, 4], [1, 0, 0, 0])
+    with pytest.raises(ValueError, match="non-finite"):
+        cuped_adjust([1, 2, 3, float("inf")], [1, 2, 3, 4], [0, 1, 0, 1])

@@ -57,6 +57,8 @@ def qini_curve(
     y = np.asarray(outcome, dtype=float)
     t = np.asarray(treatment, dtype=int)
     u = np.asarray(uplift, dtype=float)
+    if len(y) == 0:
+        raise ValueError("outcome, treatment and uplift cannot be empty")
     if not (len(y) == len(t) == len(u)):
         raise ValueError("outcome, treatment and uplift must have equal length")
     order = np.argsort(-u, kind="mergesort")
@@ -106,6 +108,10 @@ def uplift_at_fraction(
     y = np.asarray(outcome, dtype=float)
     t = np.asarray(treatment, dtype=int)
     u = np.asarray(uplift, dtype=float)
+    if len(y) == 0:
+        raise ValueError("outcome, treatment and uplift cannot be empty")
+    if not (len(y) == len(t) == len(u)):
+        raise ValueError("outcome, treatment and uplift must have equal length")
     order = np.argsort(-u, kind="mergesort")
     k = max(1, int(len(u) * fraction))
     selected = order[:k]
