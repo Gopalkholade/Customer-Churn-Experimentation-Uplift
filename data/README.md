@@ -22,7 +22,8 @@ downloads and verifies every file by SHA-256 before use.
 ## Size and checksums
 
 Recorded by a real download on 2026-12-05. The five months contain roughly 20 million
-events; October 2019 alone has 4,102,283 rows.
+source events; October 2019 alone has 4,102,283 rows. The ingested total after schema
+and validity filtering is recorded in `data/processed/events/_manifest.json`.
 
 | Month | File | Bytes | SHA-256 |
 |---|---|---:|---|
